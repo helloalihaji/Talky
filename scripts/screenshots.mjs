@@ -1,0 +1,40 @@
+// Screenshots of the running app (needs `npm run dev` on :8787 with the local .dev.vars passcode).
+import { chromium } from '@playwright/test';
+const out = process.argv[2];
+const base = 'http://localhost:8787';
+const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
+async function mate(name, color, scheme = 'light', vp = { width: 390, height: 844 }) {
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, colorScheme: scheme, permissions: ['microphone'], userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148', hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(base);
+  if (name === 'Sara') await page.screenshot({ path: `${out}/real-join.png` });
+  await page.fill('input[name=name]', name);
+  await page.locator(`.swatch`).nth(color).click();
+  await page.fill('input[name=passcode]', 'local-test-passcode');
+  await page.click('text=Join team');
+  await page.waitForSelector('[data-testid=go-online]');
+  if (name === 'Sara') await page.screenshot({ path: `${out}/real-go-online.png` });
+  await page.click('[data-testid=go-online]');
+  await page.waitForSelector('text=Online');
+  return page;
+}
+const a = await mate('Sara', 1);
+const b = await mate('Omid', 2, 'dark');
+const c = await mate('Lina', 3);
+await a.waitForTimeout(2500);
+await a.click('[data-testid="mate-Omid"]');
+await a.screenshot({ path: `${out}/real-main.png` });
+const box = await a.locator('[data-testid=ptt]').boundingBox();
+await a.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+await a.mouse.down();
+await a.waitForTimeout(1200);
+await a.screenshot({ path: `${out}/real-talking.png` });
+await b.screenshot({ path: `${out}/real-receiving-dark.png` });
+await a.mouse.up();
+await c.click('[data-testid=dnd]');
+await a.waitForTimeout(800);
+await a.click('text=Lina');
+await a.screenshot({ path: `${out}/real-dnd.png` });
+await a.click('[aria-label=Settings]');
+await a.screenshot({ path: `${out}/real-settings.png` });
+await browser.close();

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.secrets.local
+test-results/
+playwright-report/
+*.log
+.DS_Store
