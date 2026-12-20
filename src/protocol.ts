@@ -179,8 +179,8 @@ export const CLOSE_REPLACED = 4000;
 
 export type FunKind = 'emoji' | 'sound';
 
-/** The emoji you can send: everyday reactions first, then the rude ones. */
-export const FUN_EMOJI = ['🔥', '😂', '👍', '❤️', '👏', '😮', '😢', '🎉', '🖕', '💩', '🤬', '🙄', '🤮', '🤡', '💀', '😒', '🥱', '🤦'];
+/** The emoji you can send: reactions first, then quick work replies. */
+export const FUN_EMOJI = ['🔥', '😂', '👍', '❤️', '👏', '😮', '😢', '🎉', '🙏', '🤔', '👀', '💯', '✅', '🚀', '☕', '👋', '🙌', '😅'];
 
 /** Playful sound effects, synthesised by scripts/make-sounds.mjs (CC0; clips in /public/sounds, 2.5 s or less); sending one costs only its name. */
 export const FUN_SOUNDS: { id: string; icon: string; name: string; secs: number }[] = [

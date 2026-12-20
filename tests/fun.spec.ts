@@ -45,8 +45,8 @@ test('Emoji mode: every emoji at once in three rows; tap one to send it (it gets
   await expect(b.getByTestId(`mate-${A}`).getByTestId('fun-bubble')).toHaveText('😂');
   await expect(b.getByTestId('incoming')).toContainText(`😂 ${A} reacted`);
   await expect(a.getByTestId('emojis').locator('[data-emoji="😂"]')).toHaveClass(/\bon\b/); // the last one sent
-  await a.getByTestId('emojis').locator('[data-emoji="💩"]').click();
-  await expect(b.getByTestId(`mate-${A}`).getByTestId('fun-bubble')).toHaveText('💩');
+  await a.getByTestId('emojis').locator('[data-emoji="🚀"]').click();
+  await expect(b.getByTestId(`mate-${A}`).getByTestId('fun-bubble')).toHaveText('🚀');
   await expect(b.getByTestId(`mate-${A}`).getByTestId('fun-bubble')).toHaveCount(0, { timeout: 8000 }); // fades
 });
 
