@@ -2474,7 +2474,7 @@ function SettingsSheet({ engine, onClose, onSignOut, onOpenTeam }: { engine: Eng
             onChange={(e) => {
               const v = Number(e.currentTarget.value) / 100;
               save('funVolume', v);
-              playFunSound('squeaky-toy', v);
+              playFunSound('ding', v);
               refresh();
             }}
           />
@@ -2482,7 +2482,7 @@ function SettingsSheet({ engine, onClose, onSignOut, onOpenTeam }: { engine: Eng
         <label class="toggle-row">
           <div>
             Voice effect
-            <small>Used on every talk until you change it. Also in the Fun button by the Hold button.</small>
+            <small>Used on every talk until you change it. You can also switch voices on either side of the Hold button.</small>
           </div>
           <select class="fun-select" value={engine.voiceFx} onChange={(e) => engine.setVoiceFx(e.currentTarget.value)} data-testid="voice-fx">
             {VOICE_FX.map((v) => (

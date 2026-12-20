@@ -10,6 +10,8 @@ Open Talky, tap a teammate (or a group), hold the big button and talk. Your voic
 
 ![Talky screens](design/talky-real-app.png)
 
+**Design notes:** motion runs on a small token set (durations and easings in `src/styles.css`), animates only `transform`, `opacity` and `filter`, and switches off completely under *Reduce motion*; the rules are in [MOTION.md](MOTION.md) and checked by [`tests/motion.spec.ts`](tests/motion.spec.ts). The layout adapts from phone to a 96 × 96 desktop window, and Space works as the push-to-talk key.
+
 Audio goes peer-to-peer over WebRTC. A single Cloudflare Worker serves the app and runs one SQLite-backed Durable Object per team for sign-in, presence, signalling and Web Push. There is no separate database or server.
 
 ---
@@ -125,7 +127,7 @@ The people list fills the screen and scrolls underneath the floating controls. O
 
 - **Talk:** the Hold circle, with voice effects on its left and right: **Helium** ← **Normal** → **Movie trailer**, **Radio DJ**. Swipe beside the circle, tap a voice, or use ← →. Listeners see e.g. "Alex 🎬 is talking to you". Effects live in [`src/voicefx.ts`](src/voicefx.ts); pitch shifting runs in an audio worklet ([`public/fx-worklet.js`](public/fx-worklet.js)). Movie trailer adds levelling and a synthetic hall, Radio DJ an on-air EQ, compression and a small studio; every chain ends in a limiter.
 - **Emoji:** 18 bubbles, everyday (🔥 😂 👍 ❤️ 👏 😮 😢 🎉) and rude (🖕 💩 🤬 🙄 🤮 🤡 💀 😒 🥱 🤦). Tap to send, hold for a big burst. They pop on the sender's avatar, float up the screen, and show as a line under the list.
-- **Sound:** **🔔 Nudge** (nudges everyone picked who is on DND, away, or offline with notifications on) plus 24 sound effects: Strong / Wet / Triple / Balloon fart, Fart + laugh, Toilet flush, Sneeze, Snore, Sloppy kiss, Goat, Rooster, Donkey, Monkey laugh, Rubber duck, Squeaky toy, Clown horn, Bonk, Cartoon laugh, Evil laugh, Monster voice, Monster roar, Siren, Explosion, Wrong buzzer. Tap to play for everyone picked (you hear it too); hold to preview just for yourself. Only the sound's name is sent; each device plays its own copy from [`public/sounds/`](public/sounds), fetched a few seconds after Talky opens.
+- **Sound:** **🔔 Nudge** (nudges everyone picked who is on DND, away, or offline with notifications on) plus 24 playful sound effects: Ta-da, Applause, Drum roll, Ba-dum-tss, Sad trombone, Air horn, Ding, Chime, Correct, Wrong buzzer, Coin, Power-up, Game over, Laser, Boing, Pop, Bubbles, Whoosh, Slide whistle up and down, Knock knock, Heartbeat, Cowbell, Siren. Tap to play for everyone picked (you hear it too); hold to preview just for yourself. Only the sound's name is sent; each device plays its own copy from [`public/sounds/`](public/sounds), fetched a few seconds after Talky opens.
 - **Rules:** people who muted you get nothing. On DND, emoji still show but sounds stay silent unless the listener turns on **Sounds on Do not disturb**. Offline people get nothing. Anti-spam: one sound every 3 s and 5 emoji per 10 s per person, checked in the app and again on the server.
 - Settings → **Emoji & sounds**: teammates' sounds on/off, emoji bursts on/off, sounds on DND, sound volume, voice effect.
 
@@ -289,7 +291,7 @@ All secrets are set with `wrangler secret put` / `scripts/push-secrets.mjs` in p
 
 ### TURN relay (optional)
 
-**Current status: off** (decision 2026-10-13). Cloudflare TURN is free up to 1,000 GB/month, but its dashboard requires a payment method on file, which this deployment chose not to add. The planned card-free alternative is Metered.ca's free plan (500 MB/month, short-lived credentials via its API); it would need a small adapter next to `worker/turn.ts`.
+**Off by default.** Cloudflare TURN is free up to 1,000 GB/month, but turning it on requires a payment method on the Cloudflare account. A card-free alternative would be Metered.ca's free plan (500 MB/month, short-lived credentials via its API); that needs a small adapter next to `worker/turn.ts`, which is not written yet.
 
 The Cloudflare TURN code is already deployed and turns on as soon as both secrets exist:
 
@@ -402,7 +404,7 @@ Talky/
 │   └── turn.ts          # STUN / TURN ICE servers
 ├── public/              # Service worker, manifest, icons, sounds, fx-worklet.js, _headers
 ├── tests/               # Playwright specs
-├── scripts/             # Secrets, icons, screenshots, mockups
+├── scripts/             # Secrets, icons, sound generation, screenshots, mockups
 ├── design/              # talky-real-app.png
 ├── MOTION.md            # Motion guidelines
 ├── wrangler.jsonc       # Worker, assets and Durable Object config
@@ -414,7 +416,7 @@ Talky/
 
 ## Credits
 
-The sound effects in `public/sounds/` come from **Mixkit** under the [Mixkit Sound Effects Free License](https://mixkit.co/license/#sfxFree) (free to use in apps, no credit required, not to be redistributed as loose files). They were trimmed and loudness-matched with ffmpeg; each is ≤ 2.5 s, about 5–21 KB, ~420 KB in total. The MIT license below covers Talky's code, not these clips.
+The sound effects in `public/sounds/` are synthesised from code by [`scripts/make-sounds.mjs`](scripts/make-sounds.mjs) (no recordings or third-party samples) and dedicated to the public domain under [CC0 1.0](public/sounds/LICENSE.md). Regenerate them with `node scripts/make-sounds.mjs` (needs `ffmpeg`); each is 2.5 s or less, about 3–20 KB, ~270 KB in total.
 
 ---
 

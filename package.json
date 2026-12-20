@@ -1,5 +1,12 @@
 {
   "name": "talky",
+  "description": "Push-to-talk web app for small teams, built with Preact, WebRTC and Cloudflare Durable Objects.",
+  "license": "MIT",
+  "author": "Alireza Haji",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helloalihaji/Talky.git"
+  },
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,6 +14,7 @@
     "dev": "vite build && wrangler dev --port 8787",
     "build": "vite build",
     "icons": "node scripts/make-icons.mjs",
+    "sounds": "node scripts/make-sounds.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p worker/tsconfig.json",
     "test": "playwright test",
     "test:deployed": "BASE_URL=$TALKY_URL playwright test",

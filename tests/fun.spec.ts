@@ -55,14 +55,14 @@ test('Sound mode: Nudge first, then every sound; tap one to play it; one every 3
   await a.getByTestId('tab-sound').click();
   await expect(a.getByTestId('sounds').locator('.bub').first()).toHaveAttribute('data-testid', 'center-nudge');
   await expect(a.getByTestId('sounds').locator('[data-sound]')).toHaveCount(24);
-  await a.getByTestId('sounds').locator('[data-sound="fart-strong"]').click();
-  await expect(b.getByTestId('incoming')).toContainText(`${A} played Strong fart`);
-  await expect.poll(() => sounds(b)).toContain('fun:fart-strong');
-  expect(await sounds(a)).toContain('fun:fart-strong'); // the sender hears it too
-  await expect(a.getByTestId('sounds').locator('[data-sound="evil-laugh"]')).toBeDisabled(); // the 3-second gap
+  await a.getByTestId('sounds').locator('[data-sound="tada"]').click();
+  await expect(b.getByTestId('incoming')).toContainText(`${A} played Ta-da`);
+  await expect.poll(() => sounds(b)).toContain('fun:tada');
+  expect(await sounds(a)).toContain('fun:tada'); // the sender hears it too
+  await expect(a.getByTestId('sounds').locator('[data-sound="sad-trombone"]')).toBeDisabled(); // the 3-second gap
   await soundGap(a);
-  await a.getByTestId('sounds').locator('[data-sound="evil-laugh"]').click();
-  await expect(b.getByTestId('incoming')).toContainText(`${A} played Evil laugh`);
+  await a.getByTestId('sounds').locator('[data-sound="sad-trombone"]').click();
+  await expect(b.getByTestId('incoming')).toContainText(`${A} played Sad trombone`);
 });
 
 test('every sound clip is served and decodes', async () => {
@@ -101,8 +101,8 @@ test('on Do not disturb, sounds stay silent and the line says so', async () => {
   const before = (await sounds(b)).length;
   await soundGap(a);
   await a.getByTestId('tab-sound').click();
-  await a.getByTestId('sounds').locator('[data-sound="evil-laugh"]').click();
-  await expect(b.getByTestId('incoming')).toContainText(`${A} played Evil laugh · not played on DND`);
+  await a.getByTestId('sounds').locator('[data-sound="sad-trombone"]').click();
+  await expect(b.getByTestId('incoming')).toContainText(`${A} played Sad trombone · not played on DND`);
   expect((await sounds(b)).length).toBe(before);
   await b.getByTestId('dnd').click();
   await expect(b.getByTestId('dnd')).toHaveAttribute('aria-checked', 'false');
@@ -115,8 +115,8 @@ test("teammates' sounds can be turned off in Settings", async () => {
   await b.getByRole('button', { name: 'Back' }).click();
   const before = (await sounds(b)).length;
   await soundGap(a);
-  await a.getByTestId('sounds').locator('[data-sound="evil-laugh"]').click();
-  await expect(b.getByTestId('incoming')).toContainText(`${A} played Evil laugh · sounds are off`);
+  await a.getByTestId('sounds').locator('[data-sound="sad-trombone"]').click();
+  await expect(b.getByTestId('incoming')).toContainText(`${A} played Sad trombone · sounds are off`);
   expect((await sounds(b)).length).toBe(before);
   await b.getByRole('button', { name: 'Settings' }).click();
   await b.getByTestId('pref-funSounds').check({ force: true });
@@ -210,8 +210,8 @@ test('a sound still plays when Talky is in the background (a hidden tab or minim
   await expect(a.getByTestId(`mate-${B}`)).toHaveAttribute('data-away', 'true');
   await soundGap(a);
   await a.getByTestId('tab-sound').click();
-  await a.getByTestId('sounds').locator('[data-sound="clown-horn"]').click();
-  await expect.poll(() => sounds(b)).toContain('fun:clown-horn');
+  await a.getByTestId('sounds').locator('[data-sound="airhorn"]').click();
+  await expect.poll(() => sounds(b)).toContain('fun:airhorn');
   await setHidden(false);
   await expect(a.getByTestId(`mate-${B}`)).toHaveAttribute('data-away', 'false');
 });
